@@ -60,6 +60,27 @@ export const workspaceManagers: Array<
     },
   },
   {
+    name: 'Bun',
+    slug: 'bun',
+    detectors: {
+      every: [
+        {
+          path: 'package.json',
+          matchContent:
+            '"workspaces":\\s*(?:\\[[^\\]]*]|{[^}]*"packages":[^}]*})',
+        },
+      ],
+      some: [
+        {
+          path: 'bun.lockb',
+        },
+        {
+          path: 'bun.lock',
+        },
+      ],
+    },
+  },
+  {
     name: 'nx',
     slug: 'nx',
     detectors: {

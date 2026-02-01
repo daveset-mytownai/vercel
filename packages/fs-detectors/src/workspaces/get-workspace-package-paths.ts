@@ -29,6 +29,7 @@ export async function getWorkspacePackagePaths({
   switch (type) {
     case 'yarn':
     case 'npm':
+    case 'bun':
       results = await getPackageJsonWorkspacePackagePaths({ fs: workspaceFs });
       break;
     case 'pnpm':

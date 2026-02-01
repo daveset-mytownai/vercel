@@ -12,6 +12,7 @@ describe('workspace-managers', () => {
     ['26-multiple-lock-files-pnpm', 'pnpm'],
     ['22-pnpm', null],
     ['38-workspaces-no-lock-file', 'yarn'],
+    ['62-bun-workspaces', 'bun'],
   ])('with detectFramework', (fixturePath, frameworkSlug) => {
     const testName = frameworkSlug
       ? `should detect a ${frameworkSlug} workspace for ${fixturePath}`

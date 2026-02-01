@@ -31,25 +31,27 @@ describe('getMonorepoDefaultSettings', () => {
   });
 
   test.each([
-    ['turbo', 'turbo', false, 'app-14', false, false],
-    ['turbo-has-filter', 'turbo', false, 'app-14', false, true],
-    ['turbo-package-config', 'turbo', false, 'app-13', false, false],
-    ['turbo-npm', 'turbo', true, 'app-15', false, false],
-    ['turbo-npm-root-proj', 'turbo', true, 'app-root-proj', true, false],
-    ['turbo-latest', 'turbo', false, 'app-14', false, false],
-    ['turbo-2', 'turbo', false, 'app-14', false, false],
-    ['turbo-jsonc', 'turbo', false, 'app-1', false, false],
-    ['nx', 'nx', false, 'app-12', false, false],
-    ['nx-package-config', 'nx', false, 'app-11', false, false],
-    ['nx-project-and-package-config-1', 'nx', false, 'app-10', false, false],
-    ['nx-project-and-package-config-2', 'nx', false, 'app-9', false, false],
-    ['nx-project-config', 'nx', false, 'app-8', false, false],
+    ['turbo', 'turbo', 'yarn', 'app-14', false, false],
+    ['turbo-has-filter', 'turbo', 'yarn', 'app-14', false, true],
+    ['turbo-package-config', 'turbo', 'yarn', 'app-13', false, false],
+    ['turbo-npm', 'turbo', 'npm', 'app-15', false, false],
+    ['turbo-npm-root-proj', 'turbo', 'npm', 'app-root-proj', true, false],
+    ['turbo-latest', 'turbo', 'yarn', 'app-14', false, false],
+    ['turbo-2', 'turbo', 'yarn', 'app-14', false, false],
+    ['turbo-jsonc', 'turbo', 'yarn', 'app-1', false, false],
+    ['turbo-bun', 'turbo', 'bun', 'app-1', false, true],
+    ['turbo-pnpm', 'turbo', 'pnpm', 'app-1', false, true],
+    ['nx', 'nx', 'yarn', 'app-12', false, false],
+    ['nx-package-config', 'nx', 'yarn', 'app-11', false, false],
+    ['nx-project-and-package-config-1', 'nx', 'yarn', 'app-10', false, false],
+    ['nx-project-and-package-config-2', 'nx', 'yarn', 'app-9', false, false],
+    ['nx-project-config', 'nx', 'yarn', 'app-8', false, false],
   ])(
     'fixture %s',
     async (
       fixture,
       expectedResultKey,
-      isNpm,
+      packageManager,
       packageName,
       isRoot,
       supportsInference
@@ -62,17 +64,17 @@ describe('getMonorepoDefaultSettings', () => {
               ? 'turbo run build'
               : 'cd ../.. && turbo run build --filter={packages/app-1}...',
           installCommand:
-            isNpm && isRoot
+            packageManager === 'npm' && isRoot
               ? 'npm install'
-              : isNpm
+              : packageManager === 'npm'
                 ? 'npm install --prefix=../..'
-                : 'yarn install',
+                : `${packageManager} install`,
           commandForIgnoringBuildStep: 'npx turbo-ignore',
         },
         nx: {
           monorepoManager: 'nx',
           buildCommand: `cd ../.. && npx nx build ${packageName}`,
-          installCommand: 'yarn install',
+          installCommand: `${packageManager} install`,
         },
       };
 

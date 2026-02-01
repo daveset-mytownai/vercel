@@ -24,6 +24,7 @@ describe.each<[string, Workspace[]]>([
   ],
   ['22-pnpm', []],
   ['35-no-monorepo', []],
+  ['62-bun-workspaces', [{ type: 'bun', rootPath: '/' }]],
 ])('`getWorkspaces()`', (fixturePath, workspaces) => {
   const expectedImplementations = workspaces.map(({ type }) => type);
   const testName =
